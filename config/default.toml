@@ -1,0 +1,47 @@
+
+# Photo Dedup Engine - default configuration.
+# Every value here is a default for a field on pd_core::Config. An unknown key
+# is a hard error (deny_unknown_fields), so typos cannot silently do nothing.
+
+[scan]
+min_image_bytes   = 1024
+max_decode_bytes  = 536870912
+max_pixels        = 120000000
+threads           = 0            # 0 = num_cpus - 1
+# Provisional 5 s lock wait; tune after measuring writer contention on the target workstation.
+db_busy_timeout_ms = 5000
+follow_symlinks   = false
+one_filesystem    = true
+exclude = [
+  "**/.thumbnails/**",
+  "**/Thumbs.db",
+  "**/*.lrprev",
+  "**/@eaDir/**",
+  "**/$RECYCLE.BIN/**",
+  "**/System Volume Information/**",
+  "**/.git/**",
+  "**/node_modules/**",
+]
+preview_dirs = ["**/.thumbnails/**", "**/@eaDir/**"]
+
+[hash]
+head_tail_bytes = 65536
+bands           = 4
+max_hamming     = 10
+
+[integrity]
+min_decode_coverage = 0.995
+detect_uniform      = true
+uniform_variance_epsilon = 1.0
+
+[cluster]
+ssim_visual          = 0.995
+ssim_similar         = 0.90
+verify_size          = 128
+max_cluster_members  = 5000
+
+[apply]
+quarantine_root        = "./quarantine"
+mode                   = "hardlink"   # hardlink | copy | move | sidecar-only | report
+max_fraction_of_tree   = 0.25
+fsync                  = true

@@ -1,0 +1,19 @@
+
+[package]
+name = "pd-server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+pd-core = { path = "../pd-core" }
+pd-scan = { path = "../pd-scan" }
+pd-cluster = { path = "../pd-cluster" }
+pd-plan = { path = "../pd-plan" }
+pd-apply = { path = "../pd-apply" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }

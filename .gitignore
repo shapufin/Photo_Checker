@@ -1,0 +1,10 @@
+
+/target
+**/*.rs.bk
+/data
+/testdata/fixtures
+/testdata/golden
+*.db
+*.db-wal
+*.db-shm
+.DS_Store
